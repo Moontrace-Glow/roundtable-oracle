@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 自适应图标的背景层。取原图角落的深蓝，与图标本体无缝衔接。
+         改图标时如果换了底色，这里要同步改。 -->
+    <color name="ic_launcher_background">#0D152D</color>
+</resources>

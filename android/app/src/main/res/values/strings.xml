@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用名。改成「圆桌神谕」只改这一处，Manifest 里引用 @string/app_name。 -->
+    <string name="app_name">圆桌神谕</string>
+</resources>

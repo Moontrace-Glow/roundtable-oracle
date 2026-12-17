@@ -1,0 +1,205 @@
+{
+  "_readme": "模型配置模板：模型数量、API 地址、模型名全部由使用者自行决定。把下面 6 个示例模型/席位替换成你自己的即可；如有需要可任意增删 models[] 中的条目，并把 presets[].seats / judge / summarizer 改成对应的 key。真实 API Key 不写在本文件，在 App 的「设置」页填写并加密保存。",
+  "version": 3,
+  "gateway": {
+    "baseUrl": "https://api.example.com/v1",
+    "_comment": "全局默认 API 地址。models[] 里没写 baseUrl 时使用它；单个模型可以写自己的 baseUrl 覆盖。",
+    "kind": "openai-compatible",
+    "note": "示例值，请改成你自己的服务地址。"
+  },
+  "credentials": [
+    {
+      "keyRef": "default",
+      "displayName": "默认密钥",
+      "note": "keyRef 是密钥引用名，对应 App 设置页里的密钥条目。多个模型填同一个 keyRef 表示共用一把密钥；不同 keyRef 会要求分别在设置页填写。真实 Key 只保存在手机安全存储里。"
+    }
+  ],
+  "globalDefaults": {
+    "maxTokens": 4096,
+    "_maxTokensNote": "建议不低于 2048：带思考的模型会与正文共用 max_tokens 配额，过小可能导致正文为空。",
+    "timeoutSeconds": 180,
+    "streamOptionsIncludeUsage": true,
+    "temperature": 0.6
+  },
+  "models": [
+    {
+      "key": "example-a",
+      "displayName": "示例模型 A",
+      "vendor": "",
+      "protocol": "openai",
+      "baseUrl": "https://api.example.com/v1",
+      "modelName": "your-model-a",
+      "auth": { "type": "bearer", "keyRef": "default" },
+      "params": { "temperature": 0.6, "maxTokens": 4096, "stream": true },
+      "headers": {},
+      "thinkingControl": {
+        "method": "enable_thinking",
+        "canDisable": true,
+        "verified": false
+      },
+      "capabilities": {
+        "jsonMode": true,
+        "contextWindow": 128000,
+        "modalities": ["text", "image"],
+        "reasoningField": "reasoning_content"
+      },
+      "enabled": true,
+      "_note": "示例辩手 1：支持文本与图片输入，可关闭思考。请把 key/modelName/baseUrl 换成真实值。"
+    },
+    {
+      "key": "example-b",
+      "displayName": "示例模型 B",
+      "vendor": "",
+      "protocol": "openai",
+      "baseUrl": "https://api.example.com/v1",
+      "modelName": "your-model-b",
+      "auth": { "type": "bearer", "keyRef": "default" },
+      "params": { "temperature": 0.6, "maxTokens": 4096, "stream": true },
+      "headers": {},
+      "thinkingControl": {
+        "method": "enable_thinking",
+        "canDisable": false,
+        "verified": false
+      },
+      "capabilities": {
+        "jsonMode": true,
+        "contextWindow": 128000,
+        "modalities": ["text"],
+        "reasoningField": "reasoning_content"
+      },
+      "enabled": true,
+      "_note": "示例辩手 2：纯文本模型。纯文本模型会自动跳过带图片的题目。"
+    },
+    {
+      "key": "example-c",
+      "displayName": "示例模型 C",
+      "vendor": "",
+      "protocol": "openai",
+      "baseUrl": "https://api.example.com/v1",
+      "modelName": "your-model-c",
+      "auth": { "type": "bearer", "keyRef": "default" },
+      "params": { "temperature": 0.6, "maxTokens": 4096, "stream": true, "reasoningEffort": "low" },
+      "headers": {},
+      "thinkingControl": {
+        "method": "reasoning_effort",
+        "canDisable": false,
+        "levels": ["low", "high", "max"],
+        "verified": false
+      },
+      "capabilities": {
+        "jsonMode": true,
+        "contextWindow": 128000,
+        "modalities": ["text", "image"],
+        "reasoningField": "reasoning_content"
+      },
+      "enabled": true,
+      "_note": "示例辩手 3：用 reasoning_effort 档位控制思考强度（无法完全关闭思考的模型可这样配）。"
+    },
+    {
+      "key": "example-d",
+      "displayName": "示例模型 D",
+      "vendor": "",
+      "protocol": "openai",
+      "baseUrl": "https://api.example.com/v1",
+      "modelName": "your-model-d",
+      "auth": { "type": "bearer", "keyRef": "default" },
+      "params": { "temperature": 0.6, "maxTokens": 4096, "stream": true },
+      "headers": {},
+      "thinkingControl": {
+        "method": "enable_thinking",
+        "canDisable": true,
+        "verified": false
+      },
+      "capabilities": {
+        "jsonMode": true,
+        "contextWindow": 128000,
+        "modalities": ["text", "image"],
+        "reasoningField": "reasoning_content"
+      },
+      "enabled": true,
+      "_note": "示例辩手 4。"
+    },
+    {
+      "key": "example-judge",
+      "displayName": "示例裁判模型",
+      "vendor": "",
+      "protocol": "openai",
+      "baseUrl": "https://api.example.com/v1",
+      "modelName": "your-judge-model",
+      "auth": { "type": "bearer", "keyRef": "default" },
+      "params": { "temperature": 0.4, "maxTokens": 4096, "stream": true },
+      "headers": {},
+      "thinkingControl": {
+        "method": "enable_thinking",
+        "canDisable": true,
+        "verified": false
+      },
+      "capabilities": {
+        "jsonMode": true,
+        "contextWindow": 128000,
+        "modalities": ["text", "image"],
+        "reasoningField": "reasoning_content"
+      },
+      "enabled": true,
+      "_note": "示例裁判：也可复用作摘要官。"
+    },
+    {
+      "key": "example-judge-deep",
+      "displayName": "示例深裁模型",
+      "vendor": "",
+      "protocol": "openai",
+      "baseUrl": "https://api.example.com/v1",
+      "modelName": "your-judge-deep-model",
+      "auth": { "type": "bearer", "keyRef": "default" },
+      "params": { "temperature": 0.5, "maxTokens": 8192, "stream": true },
+      "headers": {},
+      "thinkingControl": {
+        "method": "enable_thinking",
+        "canDisable": false,
+        "verified": false
+      },
+      "capabilities": {
+        "jsonMode": true,
+        "contextWindow": 128000,
+        "modalities": ["text"],
+        "reasoningField": "reasoning_content"
+      },
+      "enabled": true,
+      "_note": "示例深裁模型：纯文本，用作「渊」方案的裁判。"
+    }
+  ],
+  "presets": [
+    {
+      "_note": "key 建议保持不变（A-plus / C-heavy）：历史会话用 presetKey 关联方案。要改名字只改 displayName / shortName / subtitle。",
+      "key": "A-plus",
+      "displayName": "澜  轻澜",
+      "shortName": "澜",
+      "subtitle": "均衡速议 · 全模态",
+      "seats": ["example-a", "example-b", "example-c", "example-d"],
+      "judge": "example-judge",
+      "summarizer": "example-b",
+      "maxRounds": 2,
+      "allowModalities": ["text", "image"],
+      "extraRoundsLimit": 2,
+      "isDefault": true
+    },
+    {
+      "_note": "key 建议保持不变，理由同上。",
+      "key": "C-heavy",
+      "displayName": "渊  重渊",
+      "shortName": "渊",
+      "subtitle": "深裁终审 · 纯文本",
+      "seats": ["example-a", "example-b", "example-c", "example-d"],
+      "judge": "example-judge-deep",
+      "summarizer": "example-b",
+      "maxRounds": 2,
+      "allowModalities": ["text"],
+      "extraRoundsLimit": 2,
+      "blockReason": "该方案的裁判是纯文本模型，读不到图片/视频/语音；带非文本内容的题目请切换到「澜」。",
+      "isDefault": false
+    }
+  ],
+  "errorHandling": {
+    "_note": "可选：按响应体 message 内容细分错误类型（键名：authInvalid / modelNotAllowed / thinkingNotSupported / badAudio / rateLimited / quotaExhausted / contextTooLong，值为 {\"http\": 状态码, \"match\": 匹配文本}）。留空则只按 HTTP 状态码分类。"
+  }
+}

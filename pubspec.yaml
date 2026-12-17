@@ -1,0 +1,47 @@
+name: ai_roundtable
+description: 多 AI 群聊 —— 独立思考 → 互评辩论 → 收敛定论
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # 状态管理
+  flutter_riverpod: ^2.6.1
+  # 本地密钥加密存储（Android Keystore 支撑）
+  flutter_secure_storage: ^9.2.4
+  # 网络 + SSE 流式
+  dio: ^5.7.0
+  # 本地数据库
+  drift: ^2.22.1
+  sqlite3_flutter_libs: ^0.5.27
+  path_provider: ^2.1.5
+  path: ^1.9.0
+  # 前台服务（保持长任务进程存活）
+  flutter_foreground_task: ^8.17.0
+  flutter_local_notifications: ^18.0.1
+  # 工具
+  collection: ^1.19.0
+  intl: ^0.20.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # 真机验收用：在 App 进程内驱动界面，绕过部分系统对 adb input 的限制。
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  drift_dev: ^2.22.1
+  build_runner: ^2.4.13
+  # 测试里要把 path_provider 指到临时目录，避免污染真机数据
+  path_provider_platform_interface: ^2.1.2
+  plugin_platform_interface: ^2.1.8
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models.json

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  自适应图标（Android 8.0 / API 26+）。
+
+  为什么需要它：只给各密度 PNG（legacy 图标）时，桌面会把整张方形图贴上去，
+  各厂商启动器再自行裁圆角/圆形，边缘容易出现多余留白或裁掉内容。
+  声明 adaptive-icon 后，前景与背景分开，由系统按自己的形状裁切。
+
+  foreground 用 ic_launcher_foreground.png：内容已缩到 66.7% 安全区内，
+  四周透明，这样无论被裁成圆形、方形还是水滴形都不会缺内容。
+  background 用 @color/ic_launcher_background：取原图角落的深蓝 #0D152D，
+  与图标本体无缝衔接，不会出现白边。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+    <!-- Android 13+ 主题图标（Material You）。不提供也能正常显示，提供则更好看。 -->
+    <monochrome android:drawable="@mipmap/ic_launcher_foreground" />
+</adaptive-icon>
